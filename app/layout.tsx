@@ -14,6 +14,9 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
+const UMAMI_WEBSITE_ID = '3f1f9313-115b-4451-8f0f-59509fb69bae'
+const TRACK_CHECKOUT = `document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="club-pericia.circle.so/checkout"]');if(a&&window.umami){window.umami.track('quiero-entrar')}})`
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://yaizatemprado.es'),
   openGraph: {
@@ -39,6 +42,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" href="/assets/favicon.png" />
         <link rel="apple-touch-icon" href="/assets/favicon.png" />
+        {/* Umami Cloud (EU, no cookies, so no consent banner). Counts visits per page and reads the utm_ marks
+            of the links ManyChat sends, one per Instagram piece. Account: hola@. */}
+        <script defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_WEBSITE_ID} />
+        {/* Any click on a link to the Circle checkout counts as the event «quiero-entrar». Done here, by
+            delegation, so the buttons of the Club page need no attribute. */}
+        <script dangerouslySetInnerHTML={{ __html: TRACK_CHECKOUT }} />
       </head>
       <body className="font-sans text-plum">{children}</body>
     </html>
