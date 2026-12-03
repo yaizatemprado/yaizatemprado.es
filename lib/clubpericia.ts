@@ -113,7 +113,7 @@ export const club = {
   faq: [
     {
       q: '¿Quién lo imparte?',
-      a: 'Yo, Yaiza Temprado. Fundé Pericia después de 20 años en corporate, en siete empresas y pasando por toda la cadena de mando, de ingeniera junior a Senior Director. Casi nada de esto me salió natural: lo tuve que aprender. Por eso sé que se puede enseñar.',
+      a: 'Yo, Yaiza Temprado. Fundé Pericia después de 20 años en corporate, pasando por toda la cadena de mando, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países. Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar. Y en estos 20 años he visto los mismos errores una y otra vez, da igual el sector, el puesto o el género. Pericia es mi apuesta para pasarte todo lo que he aprendido por el camino, para que tú no tengas que pelearte tanto como me he peleado yo.',
     },
     {
       q: '¿Es un curso de IA?',
