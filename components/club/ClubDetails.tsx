@@ -8,8 +8,8 @@ export function Edition() {
       <p className="text-[0.78rem] font-extrabold tracking-[0.22em] uppercase" style={{ color: BRAND.terracotta }}>
         {club.editionHeading}
       </p>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center border-y py-6" style={{ borderColor: line }}>
-        <dl className="grid gap-5 sm:grid-cols-3 m-0">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:items-center border-y py-6" style={{ borderColor: line }}>
+        <dl className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:gap-10 m-0">
           {club.editionFacts.map((f) => (
             <div key={f.label} className="grid gap-1 content-start">
               <dt className="text-[0.72rem] font-extrabold tracking-[0.14em] uppercase" style={{ color: BRAND.terracotta }}>{f.label}</dt>

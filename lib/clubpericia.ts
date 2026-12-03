@@ -98,7 +98,7 @@ export const club = {
   // edition as is; bonuses for a live session go in emails and DMs, not on the page).
   editionFacts: [
     { label: 'Empieza', value: 'Lunes 11 de enero' },
-    { label: 'Directos', value: 'Lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid). Se quedan grabados' },
+    { label: 'Directos', value: 'Lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid)' },
     { label: 'Precio', value: '287 €, IVA incluido' },
   ],
   editionBullets: [
