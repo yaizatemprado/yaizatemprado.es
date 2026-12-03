@@ -29,7 +29,7 @@ export function Faq() {
       <SectionTitle>{club.faqHeading}</SectionTitle>
       <div className="border-b" style={{ borderColor: line }}>
         {club.faq.map((f) => (
-          <details key={f.q} className="group border-t py-4" style={{ borderColor: line }}>
+          <details key={f.q} open className="group border-t py-4" style={{ borderColor: line }}>
             <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-[0.98rem]" style={{ color: BRAND.night }}>
               {f.q}
               <span aria-hidden="true" className="shrink-0 text-[1.3rem] leading-none transition-transform duration-200 group-open:rotate-45" style={{ color: BRAND.terracotta }}>+</span>

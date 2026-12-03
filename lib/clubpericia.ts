@@ -97,15 +97,15 @@ export const club = {
   // The strip under the hero: the four facts someone checks before buying.
   editionFacts: [
     { label: 'Empieza', value: 'Lunes 11 de enero' },
-    { label: 'Directos', value: 'Lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:00 (hora de Madrid). Se quedan grabados' },
+    { label: 'Directos', value: 'Lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid). Se quedan grabados' },
     { label: 'Precio', value: '287 €, IVA incluido' },
-    { label: 'Regalo', value: 'Para las 10 primeras, por orden de pago: una mentoría individual de 60 minutos conmigo, en diciembre' },
+    { label: 'Regalo', value: 'Si entras hasta el jueves 3 de diciembre a las 23:59: una mentoría individual de 60 minutos conmigo' },
   ],
   editionBullets: [
-    'Empezamos el lunes 11 de enero. Directos los lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:00 (hora de Madrid).',
+    'Empezamos el lunes 11 de enero. Directos los lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid).',
     'Todos los directos se quedan grabados.',
     'Los módulos se abren uno por semana, para que te dé tiempo a hacerlo fuera.',
-    'Regalo para las 10 primeras: una mentoría individual conmigo, de 60 minutos, en diciembre, antes de que empiece el curso. Por orden de pago.',
+    'Regalo si entras hasta el jueves 3 de diciembre a las 23:59: una mentoría individual conmigo, de 60 minutos, antes de que empiece el curso.',
   ],
   editionNote: 'Precio de primera edición: 287 €, IVA incluido.',
 
