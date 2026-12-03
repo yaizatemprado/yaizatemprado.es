@@ -9,7 +9,7 @@ export function Edition() {
         {club.editionHeading}
       </p>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center border-y py-6" style={{ borderColor: line }}>
-        <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 m-0">
+        <dl className="grid gap-5 sm:grid-cols-3 m-0">
           {club.editionFacts.map((f) => (
             <div key={f.label} className="grid gap-1 content-start">
               <dt className="text-[0.72rem] font-extrabold tracking-[0.14em] uppercase" style={{ color: BRAND.terracotta }}>{f.label}</dt>

@@ -94,18 +94,17 @@ export const club = {
 
 
   editionHeading: 'Primera edición',
-  // The strip under the hero: the four facts someone checks before buying.
+  // The strip under the hero: the facts someone checks before buying. No offers here (Yaiza, 3/12/2026: the page is the
+  // edition as is; bonuses for a live session go in emails and DMs, not on the page).
   editionFacts: [
     { label: 'Empieza', value: 'Lunes 11 de enero' },
     { label: 'Directos', value: 'Lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid). Se quedan grabados' },
     { label: 'Precio', value: '287 €, IVA incluido' },
-    { label: 'Regalo', value: 'Si entras hasta el jueves 3 de diciembre a las 23:59: una mentoría individual de 60 minutos conmigo' },
   ],
   editionBullets: [
     'Empezamos el lunes 11 de enero. Directos los lunes 11, 18 y 25 de enero y 1 de febrero, a las 18:30 (hora de Madrid).',
     'Todos los directos se quedan grabados.',
     'Los módulos se abren uno por semana, para que te dé tiempo a hacerlo fuera.',
-    'Regalo si entras hasta el jueves 3 de diciembre a las 23:59: una mentoría individual conmigo, de 60 minutos, antes de que empiece el curso.',
   ],
   editionNote: 'Precio de primera edición: 287 €, IVA incluido.',
 
