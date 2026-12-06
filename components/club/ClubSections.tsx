@@ -1,5 +1,6 @@
 import { club, BRAND, PRIMARY, SALES_OPEN, WAITLIST_FORM_ACTION } from '@/lib/clubpericia'
 import ProofCarousel from './ProofCarousel'
+import HeroVideo from './HeroVideo'
 import Button from '@/components/ui/Button'
 
 // Pericia look: night blue, terracotta and cream, Manrope throughout (no Playfair),
@@ -41,7 +42,8 @@ export function WaitlistForm({ onDark = false }: { onDark?: boolean }) {
   )
 }
 
-export function Ctas({ onDark = false, primaryOnly = false, toForm = false, center = false }: { onDark?: boolean; primaryOnly?: boolean; toForm?: boolean; center?: boolean }) {
+// `label` swaps the button text for a playful one further down the page (Yaiza, 27/11/2026); same link.
+export function Ctas({ onDark = false, primaryOnly = false, toForm = false, center = false, label }: { onDark?: boolean; primaryOnly?: boolean; toForm?: boolean; center?: boolean; label?: string }) {
   // Sin botón secundario desde el 25/11/2026: el diagnóstico de 15 min sale de todos los CTA del Club (Yaiza).
   const secondary = null
 
@@ -58,7 +60,7 @@ export function Ctas({ onDark = false, primaryOnly = false, toForm = false, cent
   return (
     <div className={`flex flex-wrap gap-3 ${center ? 'justify-center' : ''}`}>
       <Button href={primaryHref} external={SALES_OPEN}>
-        {PRIMARY.label}
+        {label ?? PRIMARY.label}
       </Button>
       {secondary}
     </div>
@@ -102,30 +104,52 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className={h2} style={{ color: BRAND.night }}>{children}</h2>
 }
 
+// Start date with an arrow bouncing down at the edition strip, whose button sits right below the hero (Yaiza,
+// 27/11/2026: no second button here and no «Apúntate»). The date itself links where «Quiero entrar» does.
+// Reduced-motion users get the arrow still.
+function StartCue() {
+  return (
+    <a
+      href={SALES_OPEN ? PRIMARY.href : '#lista'}
+      {...(SALES_OPEN ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className="flex items-center gap-4 mt-2 no-underline hover:opacity-85"
+      aria-label={`${club.startCue}: ${PRIMARY.label}`}
+    >
+      <span className="font-extrabold leading-[1.15] tracking-[-0.01em] text-[1.15rem] sm:text-[1.8rem]" style={{ color: BRAND.terracotta }}>
+        {club.startCue}
+      </span>
+      <span
+        className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border-[2.5px] motion-safe:animate-bounce"
+        style={{ borderColor: BRAND.terracotta }}
+        aria-hidden="true"
+      >
+        <svg width="15" height="17" viewBox="0 0 18 20">
+          <path d="M9 2 L9 17 M3 11 L9 17 L15 11" fill="none" stroke={BRAND.terracotta} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </a>
+  )
+}
+
 export function Hero() {
   return (
     <header
-      className="grid lg:grid-cols-[minmax(0,1fr)_400px] rounded-[20px] overflow-hidden"
+      className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] rounded-[20px] overflow-hidden"
       style={{ background: BRAND.night, color: BRAND.cream }}
     >
-      <div className="grid gap-5 content-center px-6 py-10 sm:px-12 sm:py-14 order-2 lg:order-1">
+      <div className="grid gap-4 content-center px-6 py-10 sm:px-12 sm:py-10 order-2 lg:order-1">
         <ClubLockup />
-        <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 4.4vw, 3.1rem)' }}>
+        <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.4rem)' }}>
           {club.heading}
         </h1>
         <p className={`${body} opacity-90 max-w-[600px]`}>{club.lead}</p>
-        <div className="mt-2">
-          <Ctas onDark />
-        </div>
+        <StartCue />
       </div>
-      {/* Laura's photo 29 (Nov 2026), blue wall: it sits on the night blue and fills its column edge to edge. */}
-      <img
-        src="/assets/yaiza-29.webp"
-        alt="Yaiza Temprado"
-        width={800}
-        height={1200}
-        className="order-1 lg:order-2 w-full h-[80vw] max-h-[480px] lg:max-h-none lg:h-full object-cover object-[50%_30%]"
-      />
+      {/* The Club video (26/11/2026) replaces Laura's photo 29 and fills its half top to bottom, like the photo did.
+          It is a 9:10 cut made for this column, so filling it trims next to nothing. */}
+      <div className="order-1 lg:order-2 relative">
+        <HeroVideo fill />
+      </div>
     </header>
   )
 }

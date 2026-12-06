@@ -5,7 +5,7 @@ import { club } from '@/lib/clubpericia'
 import JsonLd from '@/components/seo/JsonLd'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { Hero, Scenes, Outcomes, Proof, Numbered } from '@/components/club/ClubSections'
+import { Hero, Scenes, Outcomes, Proof, Numbered, Ctas } from '@/components/club/ClubSections'
 import { Edition, Faq } from '@/components/club/ClubDetails'
 
 type Props = { params: { locale: string } }
@@ -51,13 +51,21 @@ export default async function ClubPericiaPage({ params: { locale } }: Props) {
       <JsonLd data={[faq]} />
       <Header locale={locale} dict={dict.nav} />
 
-      <article className="max-w-[1080px] mx-auto py-6 grid gap-16 font-sans">
+      {/* More air between sections (Yaiza, 27/11/2026: it read as one block of text), and a button with its own
+          playful text after the testimonials and after «Cómo funciona». None after the FAQ. */}
+      <article className="max-w-[1080px] mx-auto py-6 grid gap-24 sm:gap-28 font-sans">
         <Hero />
         <Edition />
         <Scenes />
         <Outcomes />
-        <Proof />
-        <Numbered heading={club.howHeading} items={club.steps} />
+        <div className="grid gap-10">
+          <Proof />
+          <Ctas label={club.ctaAfterProof} />
+        </div>
+        <div className="grid gap-10">
+          <Numbered heading={club.howHeading} items={club.steps} />
+          <Ctas label={club.ctaAfterHow} />
+        </div>
         <Faq />
       </article>
 

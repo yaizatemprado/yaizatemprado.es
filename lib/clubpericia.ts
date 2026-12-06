@@ -33,9 +33,14 @@ export const club = {
   // The hero shows «CLUB», Ali's wordmark and this line next to its triangle (no second «Pericia»).
   eyebrow: 'Liderazgo con IA',
   heading: 'Propones algo con sentido. Todos asienten. Y no pasa nada.',
+  // Date at the foot of the hero, with an arrow down to the edition strip. Change it when the next edition has a date.
+  startCue: 'Arrancamos el 11 de enero',
   lead:
     'Mientras, oyes que gente en puestos como el tuyo usa la IA para todo, y no terminas de ver a qué se refieren. El Club Pericia son cuatro semanas en grupo para que tus ideas salgan adelante y se sepa que son tuyas, con la IA que ya tienes en el trabajo haciendo el trabajo pesado.',
   ctaSecondary: 'Cuéntame tu caso en 15 min',
+  // Button texts further down (same link as «Quiero entrar»), with sales open.
+  ctaAfterProof: '¡Ahora sí que quiero entrar!',
+  ctaAfterHow: '¡Dame mi plaza!',
 
   scenesHeading: '¿Te suena?',
   scenes: [
@@ -87,8 +92,8 @@ export const club = {
 
   howHeading: 'Cómo funciona',
   steps: [
-    { title: 'Un módulo por semana', body: 'Cada módulo trabaja una parte del liderazgo y cómo llevarla a la práctica con IA. Tiene varios vídeos cortos, de 10 a 15 minutos, y cada vídeo, su ejercicio con tu caso real, no con uno inventado.' },
-    { title: 'Un directo los lunes', body: 'Trabajamos los casos del grupo. Se queda grabado.' },
+    { title: 'Un módulo por semana', body: 'Cada módulo trabaja una parte del liderazgo y cómo llevarla a la práctica con IA. Tiene varios vídeos, de 15 a 25 minutos, y cada vídeo, su ejercicio con tu caso real, no con uno inventado.' },
+    { title: 'Un directo los lunes', body: 'Trabajamos los casos del grupo, durante una hora u hora y media. Se queda grabado.' },
     { title: 'Entre semana, lo haces fuera', body: 'Con tu jefe, tu equipo o la persona que tiene que decirte que sí. Y lo cuentas en el grupo.' },
   ],
 
@@ -125,7 +130,7 @@ export const club = {
     },
     {
       q: '¿Tengo que saber de IA?',
-      a: 'No. Antes del primer directo compartiré un vídeo de introducción en el que verás, paso a paso, cómo organizarla, para que llegues al curso con todo preparado.',
+      a: 'No. Nada más entrar tienes la clase cero en Circle: los conceptos básicos de IA que necesitas para entender todo lo demás, y el paso a paso para organizarla, para que llegues al curso con todo preparado.',
     },
     {
       q: 'En el trabajo tengo ChatGPT, Copilot, Gemini o Claude. ¿Me vale?',
