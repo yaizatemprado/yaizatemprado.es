@@ -5,8 +5,9 @@ import { club } from '@/lib/clubpericia'
 import JsonLd from '@/components/seo/JsonLd'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import { Hero, Scenes, Outcomes, Proof, Numbered, Ctas } from '@/components/club/ClubSections'
-import { Edition, Faq } from '@/components/club/ClubDetails'
+import { Hero, Proof, Ctas } from '@/components/club/ClubSections'
+import { Edition, Faq, Who } from '@/components/club/ClubDetails'
+import { Modules } from '@/components/club/Modules'
 
 type Props = { params: { locale: string } }
 
@@ -29,7 +30,8 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 }
 
 // Section order borrowed from the Maven course pages Yaiza uses as reference:
-// promise → recognition → outcomes → how → edition → who → FAQ. Modules go back in once defined.
+// restructured by Yaiza on 8/12/2026: hero → edition strip (dates, price, button) → modules (with the format in one line) →
+// testimonials → who → FAQ. Out: «¿Te suena?», «Qué cambia en cuatro semanas» and «Cómo funciona» as a block.
 export default async function ClubPericiaPage({ params: { locale } }: Props) {
   const dict = await getDictionary(locale)
 
@@ -56,17 +58,16 @@ export default async function ClubPericiaPage({ params: { locale } }: Props) {
       <article className="max-w-[1080px] mx-auto py-6 grid gap-24 sm:gap-28 font-sans">
         <Hero />
         <Edition />
-        <Scenes />
-        <Outcomes />
+        <Modules />
         <div className="grid gap-10">
           <Proof />
-          <Ctas label={club.ctaAfterProof} />
+          <Ctas center label={club.ctaAfterProof} />
         </div>
+        <Who />
         <div className="grid gap-10">
-          <Numbered heading={club.howHeading} items={club.steps} />
-          <Ctas label={club.ctaAfterHow} />
+          <Faq />
+          <Ctas center label={club.ctaAfterHow} />
         </div>
-        <Faq />
       </article>
 
       <Footer dict={dict.footer} nav={dict.nav} locale={locale} />

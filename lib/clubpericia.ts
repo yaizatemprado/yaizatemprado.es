@@ -29,14 +29,15 @@ export const BRAND = { night: '#1C2134', terracotta: '#C8694B', cream: '#FFF8F4'
 export const club = {
   title: 'Club Pericia — Liderazgo con IA | Yaiza Temprado',
   description:
-    'Para quien propone, le dicen que sí y no pasa nada. Cuatro semanas en grupo para que tus ideas salgan adelante, con la IA que ya usas en el trabajo.',
+    '20 años de cabezazos contra la pared, en cuatro semanas: influencia, negociación, impacto y conversaciones difíciles, con la IA que ya usas en el trabajo.',
   // The hero shows «CLUB», Ali's wordmark and this line next to its triangle (no second «Pericia»).
   eyebrow: 'Liderazgo con IA',
-  heading: 'Propones algo con sentido. Todos asienten. Y no pasa nada.',
+  // Hero rewritten 8/12/2026 (Yaiza, option A): her four scenes from the sales email, covering the four modules.
+  heading: '20 años de cabezazos contra la pared, en cuatro semanas.',
   // Date at the foot of the hero, with an arrow down to the edition strip. Change it when the next edition has a date.
   startCue: 'Arrancamos el 11 de enero',
   lead:
-    'Mientras, oyes que gente en puestos como el tuyo usa la IA para todo, y no terminas de ver a qué se refieren. El Club Pericia son cuatro semanas en grupo para que tus ideas salgan adelante y se sepa que son tuyas, con la IA que ya tienes en el trabajo haciendo el trabajo pesado.',
+    'Ideas buenísimas que no salen adelante. Gente brillante a la que no se la reconoce. Conversaciones difíciles que se aplazan meses. Y la IA, para escribir correos. El Club Pericia es liderazgo de toda la vida, con la IA para ir muchísimo más lejos con menos esfuerzo: cuatro semanas en grupo, un tema por semana.',
   ctaSecondary: 'Cuéntame tu caso en 15 min',
   // Button texts further down (same link as «Quiero entrar»), with sales open.
   ctaAfterProof: '¡Ahora sí que quiero entrar!',
@@ -98,6 +99,37 @@ export const club = {
   ],
 
 
+  // The four modules, word for word from the vault note campaigns/pericia-primera-edicion/modulos-texto-publico.md
+  // (rewritten by Yaiza on 8/12/2026): what you work on (leadership) and what you build with AI, kept apart.
+  modulesHeading: 'Cada semana, un módulo',
+  // One line on the format above the modules: «Cómo funciona» stops being its own block (Yaiza, 8/12/2026).
+  modulesIntro:
+    'Cada semana se abre un módulo con sus vídeos, de 15 a 25 minutos, y cada vídeo tiene su ejercicio con tu caso real. Los lunes, un directo de una hora u hora y media para trabajar los casos del grupo, que se queda grabado. Y entre semana, lo haces fuera, con tu trabajo real.',
+  modulesWorkLabel: 'Lo que trabajas:',
+  modulesAiLabel: 'Lo que montas con IA:',
+  modules: [
+    {
+      title: 'Semana 1 · Influencia',
+      work: 'Cómo analizar si tu idea merece la pena, y posicionarla antes, durante y después de la reunión. Y qué haces cuando la decisión no es tuya.',
+      ai: 'El proyecto de tu idea, con tu ficha y la de cada persona, y cuatro prompts montados desde cero: análisis de la idea, posicionamiento, generación de minutas y el email de seguimiento.',
+    },
+    {
+      title: 'Semana 2 · Negociación',
+      work: 'Cómo decir que no sin quedar mal o generar un conflicto, cómo adaptar tu mensaje para conseguir lo que quieres y definir el siguiente paso.',
+      ai: 'Tu primer agente para ensayar las conversaciones y te hace de coach para ayudarte a mejorarlas. E iremos un poco más allá: recogeremos el guante del módulo anterior, y haremos otro agente para crear presentaciones.',
+    },
+    {
+      title: 'Semana 3 · Vender tu impacto',
+      work: 'Estar ocupada no es lo mismo que impacto. Qué hace falta para el siguiente nivel, contar lo que sacas adelante, y cómo conseguir que hablen de ti cuando no estás delante.',
+      ai: 'Un asistente que te ordena el día, te mantiene pegada a tus prioridades y extrae tus logros. Y dos auditorías: la de tus reuniones (dónde te has hecho pequeña o has pedido perdón sin motivo) y la de tus emails (disculpas, coletillas y explicaciones de más).',
+    },
+    {
+      title: 'Semana 4 · Gestión de conflictos',
+      work: 'Cómo orientar esa conversación difícil que estás evitando, dar feedback (y recibirlo), qué hacer cuando la otra persona se pone a la defensiva y el desacuerdo sin que parezca una queja.',
+      ai: 'Un sparring que se pone a la defensiva, para ensayarla antes de tenerla.',
+    },
+  ],
+
   editionHeading: 'Primera edición',
   // The strip under the hero: the facts someone checks before buying. No offers here (Yaiza, 3/12/2026: the page is the
   // edition as is; bonuses for a live session go in emails and DMs, not on the page).
@@ -114,12 +146,17 @@ export const club = {
   editionNote: 'Precio de primera edición: 287 €, IVA incluido.',
 
 
+  // Its own block with a photo since 8/12/2026 (it was the first FAQ).
+  whoHeading: '¿Quién lo imparte?',
+  // Same words as before, split in three paragraphs for air (Yaiza, 8/12/2026).
+  who: [
+    'Yo, Yaiza Temprado. Fundé Pericia después de 20 años en corporate, pasando por toda la cadena de mando, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países.',
+    'Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar. Y en estos 20 años he visto los mismos errores una y otra vez, da igual el sector, el puesto o el género.',
+    'Pericia es mi apuesta para pasarte todo lo que he aprendido por el camino, para que tú no tengas que pelearte tanto como me he peleado yo.',
+  ],
+
   faqHeading: 'Preguntas',
   faq: [
-    {
-      q: '¿Quién lo imparte?',
-      a: 'Yo, Yaiza Temprado. Fundé Pericia después de 20 años en corporate, pasando por toda la cadena de mando, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países. Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar. Y en estos 20 años he visto los mismos errores una y otra vez, da igual el sector, el puesto o el género. Pericia es mi apuesta para pasarte todo lo que he aprendido por el camino, para que tú no tengas que pelearte tanto como me he peleado yo.',
-    },
     {
       q: '¿Es un curso de IA?',
       a: 'No exactamente. Es un curso de liderazgo en el que la IA es tu herramienta. Vas a aprender muchísimo sobre cómo usarla, siempre ligada a los objetivos de tus proyectos.',

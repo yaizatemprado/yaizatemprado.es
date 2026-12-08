@@ -166,54 +166,11 @@ export function Row({ title, children }: { title: string; children: React.ReactN
   )
 }
 
-export function Scenes() {
-  return (
-    <section className="grid gap-6">
-      <SectionTitle>{club.scenesHeading}</SectionTitle>
-      <div className="border-b" style={{ borderColor: line }}>
-        {club.scenes.map((s) => (
-          <Row key={s.title} title={s.title}>{s.body}</Row>
-        ))}
-      </div>
-      <p className={`${body} font-semibold max-w-[760px]`} style={{ color: BRAND.night }}>{club.scenesClose}</p>
-    </section>
-  )
-}
-
-export function Outcomes() {
-  return (
-    <section className="grid gap-6">
-      <SectionTitle>{club.outcomesHeading}</SectionTitle>
-      <ul className="grid gap-x-12 gap-y-4 md:grid-cols-2 list-none p-0 m-0">
-        {club.outcomes.map((o) => (
-          <li key={o} className="flex gap-3 items-start text-slate text-[0.98rem] leading-[1.6]">
-            <span className="shrink-0 mt-[0.45rem] w-2.5 h-2.5 rotate-45" style={{ background: BRAND.terracotta }} />
-            {o}
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 export function Proof() {
   return (
     <section className="grid gap-6">
       <SectionTitle>{club.proofHeading}</SectionTitle>
       <ProofCarousel items={club.proof} />
-    </section>
-  )
-}
-
-export function Numbered({ heading, items }: { heading: string; items: { title: string; body: string }[] }) {
-  return (
-    <section className="grid gap-6">
-      <SectionTitle>{heading}</SectionTitle>
-      <div className="border-b" style={{ borderColor: line }}>
-        {items.map((m) => (
-          <Row key={m.title} title={m.title}>{m.body}</Row>
-        ))}
-      </div>
     </section>
   )
 }
