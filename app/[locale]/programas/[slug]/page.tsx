@@ -4,7 +4,7 @@ import { List, ListRow, SectionHeader, pageColumn } from '@/components/ui/Sectio
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getDictionary, locales } from '@/lib/i18n'
-import { alternates, euroAmount, openGraph, SITE_URL } from '@/lib/seo'
+import { homePath, alternates, euroAmount, openGraph, SITE_URL } from '@/lib/seo'
 import { articleHref } from '@/lib/articles'
 import JsonLd from '@/components/seo/JsonLd'
 import Header from '@/components/layout/Header'
@@ -99,7 +99,7 @@ export default async function ProgramPage({ params: { locale, slug } }: Props) {
 
       <article className={`${pageColumn} py-6 grid gap-14`}>
         <Link
-          href={`/${locale}#services`}
+          href={`${homePath(locale)}#services`}
           className="text-[0.85rem] font-semibold text-rose no-underline hover:text-anchor transition-colors duration-200"
         >
           {dict.programs.backToServices}

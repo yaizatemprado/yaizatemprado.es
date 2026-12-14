@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { defaultLocale, getDictionary, locales } from '@/lib/i18n'
-import { SITE_URL } from '@/lib/seo'
+import { homePath, SITE_URL } from '@/lib/seo'
 import { articlePaths, articles } from '@/lib/articles'
 
 export const dynamic = 'force-static'
@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   const url = (locale: string, path: string) =>
-    `${SITE_URL}/${locale}/${path ? `${path}/` : ''}`
+    `${SITE_URL}${path ? `/${locale}/${path}/` : homePath(locale)}`
 
   const lastModified = new Date()
 

@@ -10,12 +10,20 @@ export const SAME_AS = [
 ]
 
 /**
+ * Where the home of each locale lives. Spanish is the bare domain
+ * (yaizatemprado.es), English is /en/. Only the home: every other Spanish page
+ * stays under /es/.
+ */
+export function homePath(locale: string): string {
+  return locale === defaultLocale ? '/' : `/${locale}/`
+}
+
+/**
  * Canonical + hreflang for one page in every locale.
  *
  * `path` is the part of the route the two languages share, with no locale and
  * no slashes at the ends: '' for the home, 'empresas', 'programas/<slug>'.
- * x-default points at Spanish: it is the default locale and the one the bare
- * domain resolves to.
+ * x-default points at Spanish, the default locale.
  *
  * `available` narrows the locales for pages written in one language only (the
  * Spanish articles), so no hreflang points at a page that does not exist.
@@ -34,7 +42,7 @@ export function alternates(
  * as `path` above.
  */
 export function localizedAlternates(locale: string, paths: Record<string, string>): Metadata['alternates'] {
-  const href = (l: string) => `/${l}/${paths[l] ? `${paths[l]}/` : ''}`
+  const href = (l: string) => (paths[l] ? `/${l}/${paths[l]}/` : homePath(l))
   const available = Object.keys(paths)
   const languages: Record<string, string> = {}
   for (const l of available) languages[l] = href(l)
@@ -54,12 +62,11 @@ export function openGraph(
   path = '',
   image: { src: string; width: number; height: number } = { src: '/assets/pericia-og-19.png', width: 1200, height: 630 },
 ): Metadata['openGraph'] {
-  const tail = path ? `${path}/` : ''
   return {
     type: 'website',
     title,
     description,
-    url: `${SITE_URL}/${locale}/${tail}`,
+    url: `${SITE_URL}${path ? `/${locale}/${path}/` : homePath(locale)}`,
     locale: locale === 'en' ? 'en_GB' : 'es_ES',
     images: [
       {

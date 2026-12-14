@@ -1,5 +1,5 @@
 import { getDictionary, locales } from '@/lib/i18n'
-import { SITE_URL } from '@/lib/seo'
+import { homePath, SITE_URL } from '@/lib/seo'
 import { articleHref, articlesFor } from '@/lib/articles'
 
 export const dynamic = 'force-static'
@@ -28,7 +28,7 @@ async function section(locale: string): Promise<string[]> {
   return [
     `## ${lang}`,
     '',
-    link(dict.meta.title, `/${locale}/`, dict.meta.description),
+    link(dict.meta.title, homePath(locale), dict.meta.description),
     '',
     `### ${h.programs}`,
     '',

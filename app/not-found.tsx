@@ -32,7 +32,7 @@ export default async function NotFound() {
           Puede que el enlace esté mal escrito o que la página ya no esté. Por aquí puedes seguir:
         </p>
         <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mt-2">
-          <Button href="/es/" className="sm:w-[250px]">
+          <Button href="/" className="sm:w-[250px]">
             Ir al inicio →
           </Button>
           <Button href="/es/clubpericia/" variant="secondary" className="sm:w-[250px]">

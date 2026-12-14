@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Button from '@/components/ui/Button'
 import { List, ListRow, SectionHeader, pageColumn } from '@/components/ui/Section'
 import { getDictionary, locales } from '@/lib/i18n'
-import { alternates, openGraph, SITE_URL } from '@/lib/seo'
+import { homePath, alternates, openGraph, SITE_URL } from '@/lib/seo'
 import { articleHref } from '@/lib/articles'
 import JsonLd from '@/components/seo/JsonLd'
 import Header from '@/components/layout/Header'
@@ -224,7 +224,7 @@ export default async function CompaniesPage({ params: { locale } }: Props) {
 
         <p className="text-[0.95rem] text-slate">
           {c.individual.text}{' '}
-          <Link href={`/${locale}#services`} className={linkClass}>
+          <Link href={`${homePath(locale)}#services`} className={linkClass}>
             {c.individual.cta} →
           </Link>{' '}
           ·{' '}

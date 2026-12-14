@@ -1,18 +1,9 @@
-import type { Metadata } from 'next'
-import { RootRedirect } from '@/components/layout/RootRedirect'
+import HomePage, { homeMetadata } from '@/components/home/HomePage'
+import { defaultLocale } from '@/lib/i18n'
 
-// Without a canonical, Google read / (and /index.html) as an empty duplicate.
-export const metadata: Metadata = {
-  alternates: { canonical: '/es/' },
-}
+// The bare domain is the Spanish home. /es/ only forwards here.
+export const generateMetadata = () => homeMetadata(defaultLocale)
 
 export default function Root() {
-  return (
-    <>
-      <RootRedirect to="/es/" />
-      <p style={{ padding: 16 }}>
-        <a href="/es/">yaizatemprado.es</a>
-      </p>
-    </>
-  )
+  return <HomePage locale={defaultLocale} />
 }

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import type { Dictionary } from '@/lib/i18n/types'
+import { homePath } from '@/lib/seo'
 
 type Props = {
   locale: string
@@ -19,7 +20,7 @@ export default function Header({ locale, dict }: Props) {
   const observerRef = useRef<IntersectionObserver | null>(null)
   const pathname = usePathname() ?? ''
   // Hash links only mean something on the home page; elsewhere the active link is the page's section.
-  const isHome = pathname.replace(/\/$/, '') === `/${locale}`
+  const isHome = pathname.replace(/\/$/, '') === homePath(locale).replace(/\/$/, '')
 
   // The root layout is shared by both locales, so the <html lang> is set here
   // once the page is on the client. Static HTML ships lang="es" (the default).
@@ -53,12 +54,12 @@ export default function Header({ locale, dict }: Props) {
   const navLinks = [
     // The Club goes first: it is what the site sells until the January edition starts.
     ...(dict.club ? [{ href: `/${locale}/clubpericia/`, label: dict.club }] : []),
-    { href: `/${locale}#about`, label: dict.about },
-    { href: `/${locale}#expertise`, label: dict.expertise },
-    { href: `/${locale}#services`, label: dict.services },
+    { href: `${homePath(locale)}#about`, label: dict.about },
+    { href: `${homePath(locale)}#expertise`, label: dict.expertise },
+    { href: `${homePath(locale)}#services`, label: dict.services },
     { href: `/${locale}/empresas`, label: dict.companies },
     { href: `/${locale}/recursos`, label: dict.resources },
-    { href: `/${locale}#contact`, label: dict.contact },
+    { href: `${homePath(locale)}#contact`, label: dict.contact },
   ]
 
   const linkClass = (href: string) => {
@@ -78,7 +79,7 @@ export default function Header({ locale, dict }: Props) {
   return (
     <header className="relative flex items-center justify-between gap-6 mb-10">
       <Link
-        href={`/${locale}`}
+        href={homePath(locale)}
         className="font-serif text-2xl tracking-[0.08em] uppercase text-anchor no-underline"
       >
         Yaiza Temprado
@@ -140,7 +141,7 @@ function LanguageSwitcher({ locale }: { locale: string }) {
       {locale === 'es' ? (
         <span className="text-anchor">ES</span>
       ) : (
-        <Link href="/es" className="text-slate hover:text-rose transition-colors duration-200 no-underline">
+        <Link href="/" className="text-slate hover:text-rose transition-colors duration-200 no-underline">
           ES
         </Link>
       )}
@@ -148,7 +149,7 @@ function LanguageSwitcher({ locale }: { locale: string }) {
       {locale === 'en' ? (
         <span className="text-anchor">EN</span>
       ) : (
-        <Link href="/en" className="text-slate hover:text-rose transition-colors duration-200 no-underline">
+        <Link href="/en/" className="text-slate hover:text-rose transition-colors duration-200 no-underline">
           EN
         </Link>
       )}

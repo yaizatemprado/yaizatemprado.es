@@ -1,4 +1,5 @@
 import type { Dictionary } from '@/lib/i18n/types'
+import { homePath } from '@/lib/seo'
 
 type Props = {
   dict: Dictionary['footer']
@@ -9,12 +10,12 @@ type Props = {
 export default function Footer({ dict, nav, locale }: Props) {
   const links = [
     ...(nav.club ? [{ href: `/${locale}/clubpericia/`, label: nav.club }] : []),
-    { href: `/${locale}#about`, label: nav.about },
-    { href: `/${locale}#expertise`, label: nav.expertise },
-    { href: `/${locale}#services`, label: nav.services },
+    { href: `${homePath(locale)}#about`, label: nav.about },
+    { href: `${homePath(locale)}#expertise`, label: nav.expertise },
+    { href: `${homePath(locale)}#services`, label: nav.services },
     { href: `/${locale}/empresas`, label: nav.companies },
     { href: `/${locale}/recursos`, label: nav.resources },
-    { href: `/${locale}#contact`, label: nav.contact },
+    { href: `${homePath(locale)}#contact`, label: nav.contact },
   ]
 
   return (
