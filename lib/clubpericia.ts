@@ -94,7 +94,7 @@ export const club = {
   howHeading: 'Cómo funciona',
   steps: [
     { title: 'Un módulo por semana', body: 'Cada módulo trabaja una parte del liderazgo y cómo llevarla a la práctica con IA. Tiene varios vídeos, de 15 a 25 minutos, y cada vídeo, su ejercicio con tu caso real, no con uno inventado.' },
-    { title: 'Un directo los lunes', body: 'Trabajamos los casos del grupo, durante una hora u hora y media. Se queda grabado.' },
+    { title: 'Un directo los lunes', body: 'Trabajamos los casos del grupo, durante hora y media. Se queda grabado.' },
     { title: 'Entre semana, lo haces fuera', body: 'Con tu jefe, tu equipo o la persona que tiene que decirte que sí. Y lo cuentas en el grupo.' },
   ],
 
@@ -104,7 +104,7 @@ export const club = {
   modulesHeading: 'Cada semana, un módulo',
   // One line on the format above the modules: «Cómo funciona» stops being its own block (Yaiza, 8/12/2026).
   modulesIntro:
-    'Cada semana se abre un módulo con sus vídeos, de 15 a 25 minutos, y cada vídeo tiene su ejercicio con tu caso real. Los lunes, un directo de una hora u hora y media para trabajar los casos del grupo, que se queda grabado. Y entre semana, lo haces fuera, con tu trabajo real.',
+    'Cada semana se abre un módulo con sus vídeos, de 15 a 25 minutos, y cada vídeo tiene su ejercicio con tu caso real. Los lunes, un directo de hora y media para trabajar los casos del grupo, que se queda grabado. Y entre semana, lo haces fuera, con tu trabajo real.',
   modulesWorkLabel: 'Lo que trabajas:',
   modulesAiLabel: 'Lo que montas con IA:',
   modules: [
