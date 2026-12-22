@@ -65,15 +65,3 @@ export function ForWhom() {
     </TextBlock>
   )
 }
-
-export function Dates() {
-  return (
-    <section className="grid gap-6">
-      <SectionTitle>{club.datesHeading}</SectionTitle>
-      <div className="border-b" style={{ borderColor: line }}>
-        {club.dates.map((d) => <Row key={d.date} title={d.date}>{d.body}</Row>)}
-      </div>
-      <p className={text}>{club.datesNote}</p>
-    </section>
-  )
-}

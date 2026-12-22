@@ -61,7 +61,10 @@ export function Faq() {
           <details key={f.q} open className="group border-t py-4" style={{ borderColor: line }}>
             <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-[0.98rem]" style={{ color: BRAND.night }}>
               {f.q}
-              <span aria-hidden="true" className="shrink-0 text-[1.3rem] leading-none transition-transform duration-200 group-open:rotate-45" style={{ color: BRAND.terracotta }}>+</span>
+              {/* Chevron: up when open (click folds it), down when closed. */}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={BRAND.terracotta} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0 transition-transform duration-200 group-open:rotate-180">
+                <path d="m5 9 7 7 7-7" />
+              </svg>
             </summary>
             <p className="mt-2 text-slate text-[0.95rem] leading-[1.65] pr-8">{f.a}</p>
           </details>

@@ -133,25 +133,30 @@ function StartCue() {
   )
 }
 
+// On a computer: logo and start date on the first row; below, headline and buttons on the left and the whole VSL
+// (8:5) on the right, about as tall as each other so no empty bands show around it (Yaiza, 22/12/2026).
+// On a phone they stack: logo, headline, video, buttons, date.
 export function Hero() {
   return (
     <header
-      className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] rounded-[20px] overflow-hidden"
+      className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] rounded-[20px] overflow-hidden px-5 py-8 sm:px-10 sm:py-9"
       style={{ background: BRAND.night, color: BRAND.cream }}
     >
-      <div className="grid gap-4 content-center px-6 py-10 sm:px-12 sm:py-10 order-2 lg:order-1">
-        <ClubLockup />
-        <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.4rem)' }}>
+      <ClubLockup />
+      <div className="grid gap-4 lg:col-start-1 lg:row-start-2 lg:self-start lg:-mt-1.5">
+        <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.3rem)' }}>
           {club.heading}
         </h1>
-        <p className={`${body} opacity-90 max-w-[600px] font-semibold`}>{club.lead}</p>
-        <div className="mt-2"><Ctas onDark withDiagnostic toForm /></div>
-        <StartCue />
+        <p className={`${body} opacity-90 font-semibold`}>{club.lead}</p>
       </div>
-      {/* The Club video (26/11/2026) replaces Laura's photo 29 and fills its half top to bottom, like the photo did.
-          It is a 9:10 cut made for this column, so filling it trims next to nothing. */}
-      <div className="order-1 lg:order-2 relative">
-        <HeroVideo fill />
+      <div className="lg:col-start-2 lg:row-start-2 lg:row-span-2 lg:self-center">
+        <HeroVideo />
+      </div>
+      <div className="lg:col-start-1 lg:row-start-3 lg:self-end">
+        <Ctas onDark withDiagnostic toForm />
+      </div>
+      <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
+        <StartCue />
       </div>
     </header>
   )

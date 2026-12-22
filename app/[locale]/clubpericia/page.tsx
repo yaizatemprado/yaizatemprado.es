@@ -8,7 +8,7 @@ import Footer from '@/components/layout/Footer'
 import { Hero, Proof, Ctas } from '@/components/club/ClubSections'
 import { Edition, Faq, Who } from '@/components/club/ClubDetails'
 import { Modules } from '@/components/club/Modules'
-import { Dates, DayOne, ForWhom, Method, Mondays, Problem } from '@/components/club/ClubMethod'
+import { DayOne, ForWhom, Method, Mondays, Problem } from '@/components/club/ClubMethod'
 import { Closing, Guarantee, Includes } from '@/components/club/ClubOffer'
 
 type Props = { params: { locale: string } }
@@ -32,7 +32,7 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 }
 
 // Section order from the vault note proyectos/club-pericia/pagina-web-enero.md (22/12/2026): what is happening to her →
-// the method → what the four weeks are → who it is for → testimonials → the offer and its guarantee → dates → who → FAQ.
+// the method → what the four weeks are → who it is for → testimonials → the offer and its guarantee → who → FAQ.
 export default async function ClubPericiaPage({ params: { locale } }: Props) {
   const dict = await getDictionary(locale)
 
@@ -72,7 +72,6 @@ export default async function ClubPericiaPage({ params: { locale } }: Props) {
           <Includes />
           <Guarantee />
         </div>
-        <Dates />
         <Who />
         <Faq />
         <Closing />

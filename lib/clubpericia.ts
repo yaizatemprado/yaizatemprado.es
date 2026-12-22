@@ -23,6 +23,14 @@ export const PRIMARY = SALES_OPEN
   ? { label: 'Quiero entrar', href: CHECKOUT_URL }
   : { label: 'Avísame cuando abra', href: WAITLIST_URL }
 
+// Video at the top of the page. This cut says «Empezamos el lunes 11 de enero»: when sales for January close
+// (Mon 11/1/2027, 18:30) swap it for the undated one (Mac: ~/Movies/Club Pericia/VSL/vsl_sinfecha.mov).
+export const VSL = {
+  src: '/assets/club-vsl-enero.mp4',
+  captions: '/assets/club-vsl-enero.vtt',
+  poster: '/assets/club-vsl-poster.jpg',
+}
+
 // Pericia brand palette (proyectos/marca-pericia/index.md), not the personal-brand one.
 export const BRAND = { night: '#1C2134', terracotta: '#C8694B', cream: '#FFF8F4' }
 
@@ -75,7 +83,9 @@ export const club = {
   ],
 
   mondaysHeading: 'Los lunes, los casos',
+  // The time lives here and in the strip under the hero; the list of dates is gone (Yaiza, 22/12/2026).
   mondays: [
+    'Nos vemos a las 18:30, hora de Madrid.',
     'La que trae su caso lo cuenta y dice la frase que piensa usar. Y entre todas, yo incluida, vemos cómo suena, qué cambiaríamos y por dónde le pueden venir las pegas.',
     '¿Esa semana no te ha dado tiempo a preparar nada? Vienes igual. Es mucho más fácil ver lo que falla en el caso de otra, y luego lo reconoces en el tuyo.',
   ],
@@ -127,16 +137,6 @@ export const club = {
     { label: 'Directos', value: 'Los lunes a las 18:30 (hora de Madrid), del 11 de enero al 8 de febrero' },
     { label: 'Precio', value: '287 €, IVA incluido' },
   ],
-
-  datesHeading: 'Las fechas',
-  dates: [
-    { date: 'Lunes 11 de enero', body: 'Arrancamos. Se abre el primer módulo y nos vemos en un directo más corto, para conocernos y contaros cómo trabajamos los casos.' },
-    { date: 'Lunes 18 de enero', body: 'Casos de influencia.' },
-    { date: 'Lunes 25 de enero', body: 'Casos de negociación.' },
-    { date: 'Lunes 1 de febrero', body: 'Casos de vender tu impacto.' },
-    { date: 'Lunes 8 de febrero', body: 'Casos de gestión de conflictos.' },
-  ],
-  datesNote: 'Siempre a las 18:30 (hora de Madrid). Puedes entrar hasta el mismo 11 de enero a las 18:30.',
 
   whoHeading: '¿Quién lo imparte?',
   who: [
