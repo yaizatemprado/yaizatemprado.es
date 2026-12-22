@@ -1,14 +1,14 @@
-import { club, BRAND } from '@/lib/clubpericia'
+import { club, BRAND, SALES_OPEN } from '@/lib/clubpericia'
 import { Ctas, SectionTitle, line } from './ClubSections'
 
-// Right under the hero (Yaiza, 25/11; back in its own box on 8/12/2026, the hero video got cut when it went inside): the facts someone checks before buying, in one row between lines, and the button.
+// Right under the hero (Yaiza, 25/11; back in its own box on 8/12/2026, the hero video got cut when it went inside): the facts someone checks before buying, in one row between lines. The button lives in the hero; here only the waitlist form when sales are closed.
 export function Edition() {
   return (
     <section id="lista" className="grid gap-5 scroll-mt-24">
       <p className="text-[0.78rem] font-extrabold tracking-[0.22em] uppercase" style={{ color: BRAND.terracotta }}>
         {club.editionHeading}
       </p>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:items-center border-y py-6" style={{ borderColor: line }}>
+      <div className="grid gap-6 border-y py-6" style={{ borderColor: line }}>
         <dl className="flex flex-col gap-5 sm:flex-row sm:justify-between sm:gap-10 m-0">
           {club.editionFacts.map((f) => (
             <div key={f.label} className="grid gap-1 content-start">
@@ -17,7 +17,7 @@ export function Edition() {
             </div>
           ))}
         </dl>
-        <Ctas primaryOnly />
+        {!SALES_OPEN && <Ctas />}
       </div>
     </section>
   )

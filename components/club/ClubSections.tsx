@@ -1,4 +1,4 @@
-import { club, BRAND, PRIMARY, SALES_OPEN, WAITLIST_FORM_ACTION } from '@/lib/clubpericia'
+import { club, BRAND, DIAGNOSTIC_URL, PRIMARY, SALES_OPEN, WAITLIST_FORM_ACTION } from '@/lib/clubpericia'
 import ProofCarousel from './ProofCarousel'
 import HeroVideo from './HeroVideo'
 import Button from '@/components/ui/Button'
@@ -43,9 +43,11 @@ export function WaitlistForm({ onDark = false }: { onDark?: boolean }) {
 }
 
 // `label` swaps the button text for a playful one further down the page (Yaiza, 27/11/2026); same link.
-export function Ctas({ onDark = false, primaryOnly = false, toForm = false, center = false, label }: { onDark?: boolean; primaryOnly?: boolean; toForm?: boolean; center?: boolean; label?: string }) {
-  // Sin botón secundario desde el 25/11/2026: el diagnóstico de 15 min sale de todos los CTA del Club (Yaiza).
-  const secondary = null
+export function Ctas({ onDark = false, withDiagnostic = false, toForm = false, center = false, label }: { onDark?: boolean; withDiagnostic?: boolean; toForm?: boolean; center?: boolean; label?: string }) {
+  // The 15-minute diagnostic is back only in the hero and the closing (page text read by Yaiza, 22/12/2026).
+  const secondary = withDiagnostic ? (
+    <Button href={DIAGNOSTIC_URL} variant={onDark ? 'onDark' : 'secondary'} external>{club.ctaSecondary}</Button>
+  ) : null
 
   if (!SALES_OPEN && !toForm) {
     return (
@@ -104,8 +106,8 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className={h2} style={{ color: BRAND.night }}>{children}</h2>
 }
 
-// Start date with an arrow bouncing down at the edition strip, whose button sits right below the hero (Yaiza,
-// 27/11/2026: no second button here and no «Apúntate»). The date itself links where «Quiero entrar» does.
+// Start date with an arrow bouncing down at the edition strip, which carries the facts (the buttons are
+// above it since 22/12/2026). The date itself links where «Quiero entrar» does.
 // Reduced-motion users get the arrow still.
 function StartCue() {
   return (
@@ -142,7 +144,8 @@ export function Hero() {
         <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.4rem)' }}>
           {club.heading}
         </h1>
-        <p className={`${body} opacity-90 max-w-[600px]`}>{club.lead}</p>
+        <p className={`${body} opacity-90 max-w-[600px] font-semibold`}>{club.lead}</p>
+        <div className="mt-2"><Ctas onDark withDiagnostic toForm /></div>
         <StartCue />
       </div>
       {/* The Club video (26/11/2026) replaces Laura's photo 29 and fills its half top to bottom, like the photo did.
