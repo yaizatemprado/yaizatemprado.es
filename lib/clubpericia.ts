@@ -18,17 +18,20 @@ export const WAITLIST_THANKS = '/es/clubpericia/gracias/'
 // mañana, cambiémosla ya»). Circle paywall «Club Pericia · Primera edición», 287 € IVA incluido; no closing date for sales (Yaiza, 23/11: no artificial urgency). Course starts Mon 11/1.
 // The masterclass page sends here, and this page is the one that sells.
 export const CHECKOUT_URL = 'https://club-pericia.circle.so/checkout/primera-edicion'
+// Kit form that keeps the email of whoever clicks «Quiero entrar». EMPTY = there is no email step and the button goes
+// straight to the checkout. To turn it on it needs its own Kit form plus a custom field called «origen».
+export const CHECKOUT_FORM_ACTION = ''
 export const SALES_OPEN = true
 export const PRIMARY = SALES_OPEN
   ? { label: 'Quiero entrar', href: CHECKOUT_URL }
   : { label: 'Avísame cuando abra', href: WAITLIST_URL }
 
 // Video at the top of the page. This cut says «Empezamos el lunes 11 de enero»: when sales for January close
-// (Mon 11/1/2027, 18:30) swap it for the undated one (Mac: ~/Movies/Club Pericia/VSL/vsl_sinfecha.mov).
+// (Mon 11/1/2027, 18:30) swap it for the undated one (Mac: ~/Movies/Club Pericia/VSL/web/club-vsl-sin-fecha-un-boton.mp4 and .vtt).
 export const VSL = {
-  src: '/assets/club-vsl-enero.mp4',
-  captions: '/assets/club-vsl-enero.vtt',
-  poster: '/assets/club-vsl-poster.jpg',
+  src: '/assets/club-vsl-enero-un-boton.mp4',
+  captions: '/assets/club-vsl-enero-un-boton.vtt',
+  poster: '/assets/club-vsl-poster-play.jpg',
 }
 
 // Pericia brand palette (proyectos/marca-pericia/index.md), not the personal-brand one.
@@ -41,11 +44,7 @@ export const club = {
   // The hero shows «CLUB», Ali's wordmark and this line next to its triangle (no second «Pericia»).
   eyebrow: 'Liderazgo con IA',
   heading: 'Estás metida en un juego con unas reglas que nadie te ha explicado.',
-  // Date at the foot of the hero, with an arrow down to the edition strip. Change it when the next edition has a date.
-  startCue: 'Arrancamos el 11 de enero',
   lead: 'Un mes para decirle a tu jefe, al comité o a ese compañero lo que llevas meses callándote, y que te tomen en serio.',
-  ctaSecondary: 'Cuéntame tu caso en 15 min',
-  ctaAfterProof: '¡Ahora sí que quiero entrar!',
 
   // Offer reworked with Yaiza, 19-22/12/2026 (vault: proyectos/club-pericia/ingenieria-de-oferta.md).
   problemHeading: 'Lo que te está pasando',
@@ -102,8 +101,9 @@ export const club = {
   // Pilar appears twice with two different fragments: here and in «Para quién es».
   proofHeading: 'Lo que dicen las que han pasado por el Club',
   proof: [
-    { quote: 'Muchas veces hacemos un trabajo enorme, pero no siempre sabemos cómo mostrar todo su valor o conseguir que se reconozca. Para mí, aprender a comunicarlo y defenderlo mejor ha sido una de las aportaciones más útiles del programa.', who: 'Henar, Ingeniera informática' },
+    { quote: 'Ahora, cuando preparo una propuesta, intento entender mejor a quién se la voy a presentar, qué necesita esa persona y desde qué perspectiva va a valorarla. Esto me ayuda a estructurar mejor mis ideas y a detectar puntos débiles que antes podían pasarme desapercibidos.', who: 'Henar, Ingeniera informática' },
     { quote: 'Me ha proporcionado herramientas clave para trabajar en el día a día: me ayudan a empezar el día, a organizar mi trabajo, a comunicar mejor y a terminar la jornada con la sensación de haber avanzado en lo importante. Un antes y un después en mi forma de trabajar.', who: 'Vicky' },
+    { quote: 'Muchas veces hacemos un trabajo enorme, pero no siempre sabemos cómo mostrar todo su valor o conseguir que se reconozca. Para mí, aprender a comunicarlo y defenderlo mejor ha sido una de las aportaciones más útiles del programa.', who: 'Henar, Ingeniera informática' },
     { quote: 'El curso con Yaiza me ha ayudado, no sólo a saber manejar la IA y a hacer nuevas cosas con ella, si no a hacerlo con un enfoque de liderazgo.', who: 'Pilar, Responsable de Sostenibilidad Ambiental' },
     { quote: 'Uso la IA cada día: me organiza la jornada, me dice qué “rana” toca comerse primero y me ayuda a mantener el foco en los objetivos estratégicos para no quedarme atrapada en lo operativo.', who: 'Yolanda' },
     { quote: 'Me ha hecho ganar un montón de tiempo en tareas repetitivas, y de cara al resto de mis compañeros siento que estoy mucho más avanzada que ellos en cuanto al uso de la IA.', who: 'Alicia, Account Manager' },
@@ -113,11 +113,11 @@ export const club = {
   includesHeading: 'Qué incluye',
   includesValueLabel: 'Valor',
   includes: [
-    { name: 'Cuatro módulos en vídeo', detail: ', uno por semana, en vídeos de 15 a 25 minutos', value: '480 €' },
-    { name: 'Cuatro directos conmigo', detail: 'para trabajar vuestros casos, de hora y media, además del de arranque', value: '720 €' },
-    { name: 'Tus agentes y tus prompts', detail: ', con el paso a paso para ChatGPT, Copilot, Gemini y Claude', value: '220 €' },
-    { name: 'Una mentoría individual conmigo', detail: ', de una hora, para ver dónde estás y a dónde quieres llegar', value: '180 €' },
-    { name: 'Tu punto de partida', detail: ', el primer día y otra vez en la semana 4', value: '180 €' },
+    { name: 'Cuatro módulos en vídeo', detail: 'Uno por semana, en vídeos de 15 a 25 minutos.', value: '480 €' },
+    { name: 'Cuatro directos conmigo', detail: 'De hora y media, además del de arranque, para trabajar vuestros casos.', value: '720 €' },
+    { name: 'Tus agentes y tus prompts', detail: 'Para ensayar con tu jefe antes de tenerlo delante, en ChatGPT, Copilot, Gemini o Claude.', value: '220 €' },
+    { name: 'Una mentoría individual conmigo', detail: 'De una hora, para ver dónde estás y a dónde quieres llegar.', value: '180 €' },
+    { name: 'Tu punto de partida', detail: 'Qué haces ya bien y dónde se te va la autoridad. Lo repites en la semana 4 y comparas.', value: '180 €' },
   ],
   includesTotal: '1.780 €',
   priceLine: 'Tú pagas 287 €, IVA incluido.',
@@ -134,34 +134,37 @@ export const club = {
   // The strip under the hero: the facts someone checks before buying.
   editionFacts: [
     { label: 'Empieza', value: 'Lunes 11 de enero' },
-    { label: 'Directos', value: 'Los lunes a las 18:30 (hora de Madrid), del 11 de enero al 8 de febrero' },
+    { label: 'Directos', value: 'Los lunes a las 18:30 (hora de Madrid), hasta el 8 de febrero' },
     { label: 'Precio', value: '287 €, IVA incluido' },
   ],
 
   whoHeading: '¿Quién lo imparte?',
-  who: [
-    'Yo, Yaiza Temprado. Fundé Pericia después de 20 años en corporate, pasando por toda la cadena de mando, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países.',
-    'Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar. Y en estos 20 años he visto los mismos errores una y otra vez, da igual el sector, el puesto o el género.',
-    'Pericia es mi apuesta para pasarte todo lo que he aprendido por el camino, para que tú no tengas que pelearte tanto como me he peleado yo.',
-    'De ahí sale el Método Pericia: he destilado esos 20 años en recetas que puedes repetir, con tu caso y sin que yo esté delante. Porque liderar no es un don. Es pericia, y se entrena.',
-  ],
+  who: 'Yo, Yaiza Temprado. 20 años en corporate, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países. Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar.',
 
   faqHeading: 'Preguntas',
   // FUNDAE is held back until Yaiza has called them: it is in the vault note, bloque 14.
   faq: [
-    { q: 'No me da la vida. ¿Cuánto tiempo necesito?', a: 'Unas 4 horas a la semana: entre 2 y 3 de vídeo, a tu ritmo, y el directo de los lunes. Y ojo, que buena parte de ese tiempo ya lo estás gastando: preparando reuniones, reescribiendo el mismo email tres veces y dándole vueltas en casa a lo que tenías que haber dicho. Aquí lo practicas con algo que ya tienes en la agenda esa semana.' },
-    { q: 'En mi empresa ahora no es el momento.', a: 'No tienes que implantar nada, ni pedirle permiso a nadie. Lo que cambia es cómo hablas tú en tu próxima reunión.' },
-    { q: 'No dirijo a personas. ¿Me sirve?', a: 'Sí. Liderar no es tener gente a tu cargo: es que te tomen en serio, que tu trabajo tenga impacto y que cuenten contigo para lo importante. Todo eso se entrena tengas equipo o no. Y si lo que quieres es llegar a tener uno, mejor aprenderlo antes que después.' },
+    { q: 'No me da la vida. ¿Cuánto tiempo necesito?', a: 'Te entiendo, vamos todos atacados. Pero míralo desde este ángulo: son unas cuatro horas por módulo, a tu ritmo, contando el directo del lunes, que se queda grabado. Y buena parte de ese tiempo ya lo estás invirtiendo: preparando reuniones, reescribiendo el mismo email tres veces y dándole vueltas en casa a lo que tenías que haber dicho.' },
+    { q: 'En mi empresa esto no funcionaría.', a: 'Puede que tu empresa sea complicada, muchas lo son. Pero las decisiones las toman personas, y eso pasa en todas: he trabajado en siete y he visto los mismos errores una y otra vez, da igual el sector. Además, no tienes que implantar nada ni pedirle permiso a nadie. Lo que cambia es cómo hablas tú en tu próxima reunión.' },
+    { q: 'Ya hice un curso y no me sirvió. ¿Qué tiene este de distinto?', a: 'Que aquí no te quedas en ver vídeos. Cada semana preparas una conversación tuya de verdad y el lunes la trabajamos en directo.' },
     { q: 'Es que yo no soy así, a mí esto no me sale.', a: 'A mí tampoco me salía. Tiene reglas y se entrena.' },
-    { q: '¿Es un curso de IA?', a: 'No exactamente. Es un curso de liderazgo en el que la IA es tu herramienta. Vas a aprender muchísimo sobre cómo usarla, siempre ligada a los objetivos de tus proyectos.' },
-    { q: '¿Tengo que saber de IA?', a: 'No. Tienes una clase cero en Circle: los conceptos básicos de IA que necesitas para entender todo lo demás, y el paso a paso para organizarla. Lo demás lo vamos construyendo juntas.' },
-    { q: 'En el trabajo tengo ChatGPT, Copilot, Gemini o Claude. ¿Me vale?', a: 'Sí. El método es el mismo para todas, y tendrás los pasos específicos para la tuya.' },
-    { q: 'Solo tengo una versión gratuita. ¿Me vale?', a: 'Puedes intentarlo, pero no te lo recomiendo. Trabajamos con proyectos y con tus documentos, y en las versiones gratuitas la potencia es limitada. Te recomiendo la de tu empresa o una de pago tuya: con las versiones básicas de pago es suficiente.' },
     { q: '¿Y si no puedo ir a un directo?', a: 'Se quedan grabados, y puedes dejar tu caso en el grupo para que lo veamos.' },
+    { q: '¿Tengo que saber de IA?', a: 'No. Es un curso de liderazgo en el que la IA es tu herramienta. Tienes una clase cero con los conceptos básicos y el paso a paso para organizarla, y lo demás lo vamos construyendo juntas. Solo te hará falta la IA de tu empresa o una versión básica de pago.' },
     { q: '¿Me lo puede pagar mi empresa?', a: 'Sí. Escríbeme a hola@yaizatemprado.es y te hago la factura a nombre de tu empresa.' },
+    { q: 'No sé si es para mí.', a: 'Cuéntame tu caso en 15 minutos y te lo digo.', href: DIAGNOSTIC_URL },
   ],
 
-  closing: '¿No sabes si es para ti? Cuéntame tu caso en 15 minutos y te lo digo.',
+  closing: 'Arrancamos el lunes 11 de enero.',
+
+  // Step between «Quiero entrar» and the checkout (components/club/CheckoutGate.tsx).
+  gate: {
+    heading: 'Déjame tu email y pasas al pago',
+    submit: 'Ir al pago',
+    sending: 'Un segundo…',
+    close: 'Cerrar',
+    skip: 'Prefiero ir directa al pago',
+    note: 'Lo uso para escribirte si te quedas a medias o te surge una duda. Entras también en mi newsletter; si no la quieres, te das de baja con un clic.',
+  },
 
   waitlistPlaceholder: 'Tu email',
   waitlistNote:

@@ -5,7 +5,8 @@ import { BRAND } from '@/lib/clubpericia'
 
 type Quote = { quote: string; who: string }
 
-// Standard reviews carousel (Yaiza, 25/11, with a reference): initial in a circle, name and role, stars, the
+// No stars: nobody was asked for a rating (26/12/2026).
+// Standard reviews carousel (Yaiza, 25/11, with a reference): initial in a circle, name and role, the
 // quote, and arrows and dots underneath. Two at a time on wide screens, one on phones. It is a native scroller
 // (22/12/2026), so trackpad, touch, arrows and dots all move it, one review at a time.
 // Endless (Yaiza, 22/12/2026): the list is drawn three times and it sits on the middle copy. Once it stops on
@@ -103,9 +104,6 @@ export default function ProofCarousel({ items }: { items: Quote[] }) {
                       {rest.length > 0 && <span className="text-slate text-[0.85rem]">{rest.join(', ')}</span>}
                     </span>
                   </figcaption>
-                  <p aria-label="5 estrellas" className="m-0 text-[1.15rem] tracking-[0.12em]" style={{ color: BRAND.terracotta }}>
-                    ★★★★★
-                  </p>
                   <blockquote className="m-0 text-[1rem] leading-[1.65]" style={{ color: BRAND.night }}>
                     {t.quote}
                   </blockquote>

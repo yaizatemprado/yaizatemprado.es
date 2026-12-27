@@ -1,5 +1,5 @@
 import { club, BRAND } from '@/lib/clubpericia'
-import { Row, SectionTitle, line } from './ClubSections'
+import { SectionTitle } from './ClubSections'
 
 const text = 'text-slate text-[0.98rem] sm:text-[1.02rem] leading-[1.7] m-0'
 
@@ -7,7 +7,7 @@ const text = 'text-slate text-[0.98rem] sm:text-[1.02rem] leading-[1.7] m-0'
 export function Problem() {
   const [before, turn, after] = club.problem
   return (
-    <section className="grid gap-6 max-w-[760px]">
+    <section className="grid gap-6">
       <SectionTitle>{club.problemHeading}</SectionTitle>
       <p className={text}>{before}</p>
       <p className="m-0 font-extrabold text-[1.5rem] sm:text-[1.85rem] leading-[1.2]" style={{ color: BRAND.terracotta }}>{turn}</p>
@@ -33,10 +33,10 @@ export function Method() {
   )
 }
 
-// A titled block with its paragraphs on the right, same two columns as the modules.
+// A titled block with its paragraphs below, full width like the rest (Yaiza, 27/12/2026).
 function TextBlock({ title, paragraphs, children }: { title: string; paragraphs: string[]; children?: React.ReactNode }) {
   return (
-    <section className="grid gap-5 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-12">
+    <section className="grid gap-6">
       <SectionTitle>{title}</SectionTitle>
       <div className="grid gap-4 content-start">
         {paragraphs.map((p) => <p key={p} className={text}>{p}</p>)}
@@ -44,14 +44,6 @@ function TextBlock({ title, paragraphs, children }: { title: string; paragraphs:
       </div>
     </section>
   )
-}
-
-export function DayOne() {
-  return <TextBlock title={club.dayOneHeading} paragraphs={club.dayOne} />
-}
-
-export function Mondays() {
-  return <TextBlock title={club.mondaysHeading} paragraphs={club.mondays} />
 }
 
 export function ForWhom() {

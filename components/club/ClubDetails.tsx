@@ -24,29 +24,24 @@ export function Edition() {
 }
 
 // «¿Quién lo imparte?» as its own block with a photo (8/12/2026); it used to be the first FAQ.
+// Two lines and a small photo, right before the price (Yaiza, 27/12/2026): who she is, not her story.
 export function Who() {
-  // The photo is as tall as the text next to it (Yaiza, 8/12/2026): on desktop it stretches to the text's height and
-  // crops from the top; on mobile it is a small portrait above the text.
   return (
-    <section className="grid gap-8 md:grid-cols-[minmax(0,220px)_minmax(0,1fr)] md:gap-12 md:items-stretch">
-      {/* Absolute on desktop so the photo takes the text's height instead of pushing it. */}
-      <div className="relative w-full max-w-[200px] md:max-w-none aspect-[2/3] md:aspect-auto">
+    <section className="grid gap-6 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-10 sm:items-center">
+      <div className="w-[140px] sm:w-full aspect-square overflow-hidden rounded-[20px]">
         <img
           src="/assets/yaiza-29.webp"
           alt="Yaiza Temprado"
           width={800}
           height={1200}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-top rounded-[20px]"
+          className="block w-full h-full object-cover"
+          style={{ objectPosition: '50% 30%', transform: 'scale(1.7)', transformOrigin: '68% 22%' }}
         />
       </div>
-      <div className="grid gap-4 content-center">
+      <div className="grid gap-4">
         <SectionTitle>{club.whoHeading}</SectionTitle>
-        <div className="grid gap-4">
-          {club.who.map((p) => (
-            <p key={p} className="text-slate text-[0.98rem] sm:text-[1.02rem] leading-[1.7] m-0">{p}</p>
-          ))}
-        </div>
+        <p className="text-slate text-[0.98rem] sm:text-[1.02rem] leading-[1.7] m-0">{club.who}</p>
       </div>
     </section>
   )
@@ -54,11 +49,11 @@ export function Who() {
 
 export function Faq() {
   return (
-    <section className="grid gap-6 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-12">
+    <section className="grid gap-6">
       <SectionTitle>{club.faqHeading}</SectionTitle>
       <div className="border-b" style={{ borderColor: line }}>
         {club.faq.map((f) => (
-          <details key={f.q} open className="group border-t py-4" style={{ borderColor: line }}>
+          <details key={f.q} className="group border-t py-4" style={{ borderColor: line }}>
             <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-[0.98rem]" style={{ color: BRAND.night }}>
               {f.q}
               {/* Chevron: up when open (click folds it), down when closed. */}
@@ -66,7 +61,9 @@ export function Faq() {
                 <path d="m5 9 7 7 7-7" />
               </svg>
             </summary>
-            <p className="mt-2 text-slate text-[0.95rem] leading-[1.65] pr-8">{f.a}</p>
+            <p className="mt-2 text-slate text-[0.95rem] leading-[1.65] pr-8">
+              {'href' in f ? <a href={f.href} target="_blank" rel="noreferrer" className="underline underline-offset-4">{f.a}</a> : f.a}
+            </p>
           </details>
         ))}
       </div>

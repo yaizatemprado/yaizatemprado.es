@@ -1,4 +1,4 @@
-import { club, BRAND, DIAGNOSTIC_URL, PRIMARY, SALES_OPEN, WAITLIST_FORM_ACTION } from '@/lib/clubpericia'
+import { club, BRAND, PRIMARY, SALES_OPEN, WAITLIST_FORM_ACTION } from '@/lib/clubpericia'
 import ProofCarousel from './ProofCarousel'
 import HeroVideo from './HeroVideo'
 import Button from '@/components/ui/Button'
@@ -42,29 +42,23 @@ export function WaitlistForm({ onDark = false }: { onDark?: boolean }) {
   )
 }
 
-// `label` swaps the button text for a playful one further down the page (Yaiza, 27/11/2026); same link.
-export function Ctas({ onDark = false, withDiagnostic = false, toForm = false, center = false, label }: { onDark?: boolean; withDiagnostic?: boolean; toForm?: boolean; center?: boolean; label?: string }) {
-  // The 15-minute diagnostic is back only in the hero and the closing (page text read by Yaiza, 22/12/2026).
-  const secondary = withDiagnostic ? (
-    <Button href={DIAGNOSTIC_URL} variant={onDark ? 'onDark' : 'secondary'} external>{club.ctaSecondary}</Button>
-  ) : null
-
+// One single action on the whole page (Yaiza, 26/12/2026): the 15-minute call lives only in the FAQ.
+// Same text on every button: the playful one after the testimonials was confusing (Yaiza, 27/12/2026).
+export function Ctas({ onDark = false, toForm = false, center = false, big = false }: { onDark?: boolean; toForm?: boolean; center?: boolean; big?: boolean }) {
   if (!SALES_OPEN && !toForm) {
     return (
       <div className="grid gap-4">
         <WaitlistForm onDark={onDark} />
-        {secondary && <div className="flex flex-wrap gap-3">{secondary}</div>}
       </div>
     )
   }
 
   const primaryHref = SALES_OPEN ? PRIMARY.href : '#lista'
   return (
-    <div className={`flex flex-wrap gap-3 ${center ? 'justify-center' : ''}`}>
-      <Button href={primaryHref} external={SALES_OPEN}>
-        {label ?? PRIMARY.label}
+    <div className={`flex flex-wrap gap-x-5 gap-y-3 ${center ? 'justify-center' : ''}`}>
+      <Button href={primaryHref} external={SALES_OPEN} className={big ? '!text-[1.15rem] sm:!text-[1.25rem] !px-9 !py-5' : ''}>
+        {PRIMARY.label}
       </Button>
-      {secondary}
     </div>
   )
 }
@@ -106,57 +100,27 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className={h2} style={{ color: BRAND.night }}>{children}</h2>
 }
 
-// Start date with an arrow bouncing down at the edition strip, which carries the facts (the buttons are
-// above it since 22/12/2026). The date itself links where «Quiero entrar» does.
-// Reduced-motion users get the arrow still.
-function StartCue() {
-  return (
-    <a
-      href={SALES_OPEN ? PRIMARY.href : '#lista'}
-      {...(SALES_OPEN ? { target: '_blank', rel: 'noreferrer' } : {})}
-      className="flex items-center gap-4 mt-2 no-underline hover:opacity-85"
-      aria-label={`${club.startCue}: ${PRIMARY.label}`}
-    >
-      <span className="font-extrabold leading-[1.15] tracking-[-0.01em] text-[1.15rem] sm:text-[1.8rem]" style={{ color: BRAND.terracotta }}>
-        {club.startCue}
-      </span>
-      <span
-        className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border-[2.5px] motion-safe:animate-bounce"
-        style={{ borderColor: BRAND.terracotta }}
-        aria-hidden="true"
-      >
-        <svg width="15" height="17" viewBox="0 0 18 20">
-          <path d="M9 2 L9 17 M3 11 L9 17 L15 11" fill="none" stroke={BRAND.terracotta} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-    </a>
-  )
-}
-
-// On a computer: logo and start date on the first row; below, headline and buttons on the left and the whole VSL
-// (8:5) on the right, about as tall as each other so no empty bands show around it (Yaiza, 22/12/2026).
-// On a phone they stack: logo, headline, video, buttons, date.
+// As little as possible (Yaiza, 26/12/2026: «me da ansiedad de la cantidad de información»): small logo, headline, one
+// line, the video and one button. The date is in the strip right below. On a computer the text goes on
+// the left and the video on the right, as tall as the text and button; on a phone they stack.
 export function Hero() {
   return (
     <header
-      className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] rounded-[20px] overflow-hidden px-5 py-8 sm:px-10 sm:py-9"
+      className="grid gap-x-12 gap-y-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] rounded-[20px] overflow-hidden px-5 py-8 sm:px-10 sm:py-10"
       style={{ background: BRAND.night, color: BRAND.cream }}
     >
-      <ClubLockup />
-      <div className="grid gap-4 lg:col-start-1 lg:row-start-2 lg:self-start lg:-mt-1.5">
+      <div className="grid gap-4 content-start lg:col-start-1 lg:row-start-1">
+        <div style={{ zoom: 0.62 }}><ClubLockup /></div>
         <h1 className="font-sans font-extrabold leading-[1.12] tracking-[-0.02em]" style={{ fontSize: 'clamp(1.9rem, 3vw, 2.3rem)' }}>
           {club.heading}
         </h1>
-        <p className={`${body} opacity-90 font-semibold`}>{club.lead}</p>
+        <p className={`${body} opacity-90`}>{club.lead}</p>
       </div>
-      <div className="lg:col-start-2 lg:row-start-2 lg:row-span-2 lg:self-center">
+      <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
         <HeroVideo />
       </div>
-      <div className="lg:col-start-1 lg:row-start-3 lg:self-end">
-        <Ctas onDark withDiagnostic toForm />
-      </div>
-      <div className="lg:col-start-2 lg:row-start-1 lg:self-end">
-        <StartCue />
+      <div className="lg:col-start-1 lg:row-start-2 lg:self-end [&_a]:w-full [&_a]:text-center lg:[&_a]:w-auto">
+        <Ctas onDark toForm big />
       </div>
     </header>
   )

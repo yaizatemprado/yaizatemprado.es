@@ -91,3 +91,19 @@ body {
     mask-composite: intersect;
   }
 }
+
+/* Card over the Club's silent video: it breathes, sends out a ring and its sound waves blink. */
+@media (prefers-reduced-motion: no-preference) {
+  .vsl-pulse { animation: vsl-pulse 1.6s ease-in-out infinite; }
+  .vsl-wave { animation: vsl-wave 1.6s ease-in-out infinite; }
+  .vsl-wave-2 { animation-delay: 0.25s; }
+}
+@keyframes vsl-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 248, 244, 0.55); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); box-shadow: 0 0 0 22px rgba(255, 248, 244, 0); }
+}
+@keyframes vsl-wave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}

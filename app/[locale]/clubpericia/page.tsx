@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import { getDictionary } from '@/lib/i18n'
 import { alternates, openGraph, SITE_URL } from '@/lib/seo'
-import { club } from '@/lib/clubpericia'
+import { club, SALES_OPEN } from '@/lib/clubpericia'
 import JsonLd from '@/components/seo/JsonLd'
-import Header from '@/components/layout/Header'
-import Footer from '@/components/layout/Footer'
+import CheckoutGate from '@/components/club/CheckoutGate'
 import { Hero, Proof, Ctas } from '@/components/club/ClubSections'
 import { Edition, Faq, Who } from '@/components/club/ClubDetails'
 import { Modules } from '@/components/club/Modules'
-import { DayOne, ForWhom, Method, Mondays, Problem } from '@/components/club/ClubMethod'
+import { ForWhom, Method, Problem } from '@/components/club/ClubMethod'
 import { Closing, Guarantee, Includes } from '@/components/club/ClubOffer'
 
 type Props = { params: { locale: string } }
@@ -32,7 +31,8 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 }
 
 // Section order from the vault note proyectos/club-pericia/pagina-web-enero.md (22/12/2026): what is happening to her →
-// the method → what the four weeks are → who it is for → testimonials → the offer and its guarantee → who → FAQ.
+// the method → testimonials → the four weeks, folded → who it is for → who, in two lines → the offer and its guarantee → FAQ.
+// A sales page, so no site menu and no footer links: the only way out is the button (Bloom, class 4, 26/12/2026).
 export default async function ClubPericiaPage({ params: { locale } }: Props) {
   const dict = await getDictionary(locale)
 
@@ -50,9 +50,8 @@ export default async function ClubPericiaPage({ params: { locale } }: Props) {
   }
 
   return (
-    <main className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-20 pb-20 sm:pt-24 sm:pb-[120px]" id="main">
+    <main className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-0 pb-10 sm:pt-6" id="main">
       <JsonLd data={[faq]} />
-      <Header locale={locale} dict={dict.nav} />
 
       {/* More air between sections (Yaiza, 27/11/2026: it read as one block of text). */}
       <article className="max-w-[1080px] mx-auto py-6 grid gap-24 sm:gap-28 font-sans">
@@ -60,24 +59,25 @@ export default async function ClubPericiaPage({ params: { locale } }: Props) {
         <Edition />
         <Problem />
         <Method />
-        <DayOne />
-        <Modules />
-        <Mondays />
-        <ForWhom />
         <div className="grid gap-10">
           <Proof />
-          <Ctas center label={club.ctaAfterProof} />
+          <Ctas center big />
         </div>
+        <Modules />
+        <ForWhom />
+        <Who />
         <div className="grid gap-6">
           <Includes />
           <Guarantee />
         </div>
-        <Who />
         <Faq />
         <Closing />
       </article>
 
-      <Footer dict={dict.footer} nav={dict.nav} locale={locale} />
+      {SALES_OPEN && <CheckoutGate />}
+      <footer className="mt-24 py-8 border-t border-line text-center text-[0.85rem] text-slate">
+        <p>© {new Date().getFullYear()} Yaiza Temprado. {dict.footer.rights}</p>
+      </footer>
     </main>
   )
 }

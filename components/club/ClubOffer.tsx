@@ -19,8 +19,8 @@ export function Includes() {
           {club.includes.map((x) => (
             <tr key={x.name} className="border-t align-top" style={{ borderColor: faint }}>
               <th scope="row" className="py-4 font-normal">
-                <strong className="font-bold">{x.name}</strong>
-                <span className="opacity-85">{x.detail.startsWith(',') ? '' : ' '}{x.detail}</span>
+                <strong className="block font-bold text-[1.08rem]">{x.name}</strong>
+                <span className="block mt-1 opacity-80 text-[0.95rem]">{x.detail}</span>
               </th>
               <td className="py-4 pl-4 text-right whitespace-nowrap">{x.value}</td>
             </tr>
@@ -36,7 +36,7 @@ export function Includes() {
           <p className="m-0 font-extrabold text-[1.5rem] sm:text-[1.9rem] leading-[1.2]">{club.priceLine}</p>
           <p className="m-0 opacity-85">{club.priceNote} {club.accessNote}</p>
         </div>
-        <Ctas toForm />
+        <Ctas toForm big />
       </div>
     </section>
   )
@@ -57,7 +57,7 @@ export function Closing() {
   return (
     <section className="grid gap-6 justify-items-center text-center">
       <p className="m-0 max-w-[620px] font-extrabold text-[1.35rem] sm:text-[1.6rem] leading-[1.3]" style={{ color: BRAND.night }}>{club.closing}</p>
-      <Ctas center toForm withDiagnostic />
+      <Ctas center toForm big />
     </section>
   )
 }
