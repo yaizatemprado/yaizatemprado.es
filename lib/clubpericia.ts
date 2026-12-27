@@ -18,9 +18,9 @@ export const WAITLIST_THANKS = '/es/clubpericia/gracias/'
 // mañana, cambiémosla ya»). Circle paywall «Club Pericia · Primera edición», 287 € IVA incluido; no closing date for sales (Yaiza, 23/11: no artificial urgency). Course starts Mon 11/1.
 // The masterclass page sends here, and this page is the one that sells.
 export const CHECKOUT_URL = 'https://club-pericia.circle.so/checkout/primera-edicion'
-// Kit form that keeps the email of whoever clicks «Quiero entrar». EMPTY = there is no email step and the button goes
-// straight to the checkout. To turn it on it needs its own Kit form plus a custom field called «origen».
-export const CHECKOUT_FORM_ACTION = ''
+// Kit form that keeps the email of whoever clicks «Quiero entrar». «PERICIA · Email antes de pagar (web del Club)», without confirmation
+// email; the origin of the visit goes to its custom field «origen». EMPTY = no email step, straight to the checkout.
+export const CHECKOUT_FORM_ACTION = 'https://app.kit.com/forms/10390149/subscriptions'
 export const SALES_OPEN = true
 export const PRIMARY = SALES_OPEN
   ? { label: 'Quiero entrar', href: CHECKOUT_URL }

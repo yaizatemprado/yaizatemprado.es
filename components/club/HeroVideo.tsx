@@ -14,6 +14,9 @@ export default function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null)
   const [mode, setMode] = useState<Mode>('silent')
   const [line, setLine] = useState('')
+  // Safari jumps to the first frame, holds it for some 0.4 s and only then runs, which looks like starting twice
+  // (measured 27/12/2026). A dark cover hides that and opens once the picture is really moving.
+  const [covered, setCovered] = useState(false)
 
   useEffect(() => {
     const v = ref.current
@@ -55,11 +58,30 @@ export default function HeroVideo() {
   function withSound() {
     const v = ref.current
     if (!v) return
-    v.muted = false
+    let done = false
+    const open = () => {
+      if (done) return
+      done = true
+      setCovered(false)
+    }
+    // Paused first, so nothing is heard from where the silent video was. All inside the tap: iPhones require it.
+    v.pause()
     v.currentTime = 0
+    v.muted = false
+    setCovered(true)
     setMode('sound')
-    v.play().catch(() => {})
+    v.play().catch(open)
     v.focus()
+    if ('requestVideoFrameCallback' in v) {
+      const frame = (_: number, m: { mediaTime: number }) => {
+        if (done) return
+        if (!v.seeking && m.mediaTime > 0.03 && m.mediaTime < 3) open()
+        else v.requestVideoFrameCallback(frame)
+      }
+      v.requestVideoFrameCallback(frame)
+    }
+    // Whatever happens, never leave the video hidden.
+    setTimeout(open, 'requestVideoFrameCallback' in v ? 2500 : 600)
   }
 
   const label = mode === 'still' ? 'Ver el vídeo' : 'Pulsa para oírlo'
@@ -106,7 +128,12 @@ export default function HeroVideo() {
           </span>
         </button>
       )}
-      {line && (
+      <div
+        className={`pointer-events-none absolute inset-0 transition-opacity ${covered ? 'opacity-100 duration-75' : 'opacity-0 duration-300'}`}
+        style={{ background: BRAND.night }}
+        aria-hidden="true"
+      />
+      {line && !covered && (
         <span className={`pointer-events-none absolute inset-x-0 flex justify-center px-3 ${mode === 'sound' ? 'bottom-14 sm:bottom-20' : 'bottom-2 sm:bottom-4'}`} aria-hidden="true">
           <span className="rounded px-2 py-1 text-center text-balance text-[0.85rem] sm:text-[1.1rem] font-bold leading-[1.3] text-white bg-black/75">{line}</span>
         </span>
