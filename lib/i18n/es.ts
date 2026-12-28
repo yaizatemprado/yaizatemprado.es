@@ -286,7 +286,7 @@ const es: Dictionary = {
     },
     fundaeHeading: '¿Es bonificable por FUNDAE?',
     fundaeBody:
-      'Puede aplicar si contrata la entidad española de la empresa. La gestión la lleva la empresa desde su plataforma de FUNDAE y hay que comunicarlo antes de empezar. Te llevo la documentación.',
+      'Puede aplicar si contrata la entidad española de la empresa. El trámite lo hacéis vosotros o vuestra gestoría, y hay que comunicarlo antes de empezar. Te llevo la documentación. Estoy inscrita como entidad de formación en FUNDAE, con el código 9900035092.',
     ctaHeading: '¿Lo vemos para tu empresa?',
     ctaBody: 'Cuéntame cuántos managers son y qué te preocupa de ellos, y te mando una propuesta.',
     ctaPrimary: 'Pídeme una propuesta',

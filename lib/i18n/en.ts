@@ -277,7 +277,7 @@ const en: Dictionary = {
     },
     fundaeHeading: 'Can it be funded through FUNDAE?',
     fundaeBody:
-      "It may apply if the Spanish entity of the company is the one contracting. The company handles it from its own FUNDAE platform, and it has to be filed before the programme starts. I'll bring the paperwork.",
+      "It may apply if the Spanish entity of the company is the one contracting. You or your payroll advisor file it, and it has to be done before the programme starts. I'll bring the paperwork. I'm registered with FUNDAE as a training provider, code 9900035092.",
     ctaHeading: 'Shall we look at it for your company?',
     ctaBody: "Tell me how many managers there are and what worries you about them, and I'll send you a proposal.",
     ctaPrimary: 'Ask me for a proposal',

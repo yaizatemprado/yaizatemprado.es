@@ -142,7 +142,6 @@ export const club = {
   who: 'Yo, Yaiza Temprado. 20 años en corporate, de ingeniera junior a Senior Director, en siete empresas y con equipos en cinco países. Casi nada de esto me salió natural: lo tuve que aprender, así que sé que se puede enseñar.',
 
   faqHeading: 'Preguntas',
-  // FUNDAE is held back until Yaiza has called them: it is in the vault note, bloque 14.
   faq: [
     { q: 'No me da la vida. ¿Cuánto tiempo necesito?', a: 'Te entiendo, vamos todos atacados. Pero míralo desde este ángulo: son unas cuatro horas por módulo, a tu ritmo, contando el directo del lunes, que se queda grabado. Y buena parte de ese tiempo ya lo estás invirtiendo: preparando reuniones, reescribiendo el mismo email tres veces y dándole vueltas en casa a lo que tenías que haber dicho.' },
     { q: 'En mi empresa esto no funcionaría.', a: 'Puede que tu empresa sea complicada, muchas lo son. Pero las decisiones las toman personas, y eso pasa en todas: he trabajado en siete y he visto los mismos errores una y otra vez, da igual el sector. Además, no tienes que implantar nada ni pedirle permiso a nadie. Lo que cambia es cómo hablas tú en tu próxima reunión.' },
@@ -151,6 +150,7 @@ export const club = {
     { q: '¿Y si no puedo ir a un directo?', a: 'Se quedan grabados, y puedes dejar tu caso en el grupo para que lo veamos.' },
     { q: '¿Tengo que saber de IA?', a: 'No. Es un curso de liderazgo en el que la IA es tu herramienta. Tienes una clase cero con los conceptos básicos y el paso a paso para organizarla, y lo demás lo vamos construyendo juntas. Solo te hará falta la IA de tu empresa o una versión básica de pago.' },
     { q: '¿Me lo puede pagar mi empresa?', a: 'Sí. Escríbeme a hola@yaizatemprado.es y te hago la factura a nombre de tu empresa.' },
+    { q: '¿Es bonificable por FUNDAE?', a: 'En parte, si lo contrata tu empresa y tiene crédito. Yo preparo la ficha del curso y la factura, y vosotros hacéis el trámite, por vuestra cuenta o con vuestra gestoría. Para esta edición hay que comunicarlo como tarde el viernes 8 de enero, así que escríbeme cuanto antes a hola@yaizatemprado.es, antes de pagar en la web.' },
     { q: 'No sé si es para mí.', a: 'Cuéntame tu caso en 15 minutos y te lo digo.', href: DIAGNOSTIC_URL },
   ],
 
