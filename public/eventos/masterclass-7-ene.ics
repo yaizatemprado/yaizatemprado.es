@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yaiza Temprado//Pericia//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:masterclass-7-ene@yaizatemprado.es
+DTSTAMP:20261228T144924Z
+DTSTART:20270107T180000Z
+DTEND:20270107T193000Z
+SUMMARY:Masterclass Club Pericia · Yaiza Temprado
+DESCRIPTION:Por qué tus propuestas no salen adelante. Trae esa idea que no hay manera de sacar adelante.\n\nEnlace para entrar (Zoom): https://us06web.zoom.us/j/84908085040?pwd=ZqhG1Yh1nMx0G9zR12niED3U2I0mJ7.1
+LOCATION:https://us06web.zoom.us/j/84908085040?pwd=ZqhG1Yh1nMx0G9zR12niED3U2I0mJ7.1
+URL:https://us06web.zoom.us/j/84908085040?pwd=ZqhG1Yh1nMx0G9zR12niED3U2I0mJ7.1
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Empezamos en 15 minutos
+END:VALARM
+END:VEVENT
+END:VCALENDAR
