@@ -63,8 +63,8 @@ export const club = {
 
   dayOneHeading: 'El primer día ya sabes por dónde empezar',
   dayOne: [
-    'Tu propia IA te hace 20 preguntas, de una en una, sobre lo que haces de verdad en el trabajo: qué dijiste la última vez que te pidieron algo imposible, o qué haces cuando tienes una idea.',
-    'Al acabar tienes tu punto de partida, con una nota del 1 al 10 en cuatro situaciones: defender tus ideas, decir que no, que se vea lo que haces, y qué haces cuando algo no funciona. Te dice qué haces ya bien, dónde se te va la autoridad y un reto para esa misma semana.',
+    'Tu propia IA te hace 20 preguntas sobre lo que haces de verdad en el trabajo: qué dijiste la última vez que te pidieron algo imposible, o qué haces cuando tienes una idea.',
+    'Al acabar tienes tu punto de partida en cuatro situaciones: defender tus ideas, decir que no, que se vea lo que haces, y qué haces cuando algo no funciona. Te dice qué haces ya bien, dónde se te va la autoridad y un reto para esa misma semana.',
     'En la semana 4 lo repites. Y comparas.',
   ],
 
