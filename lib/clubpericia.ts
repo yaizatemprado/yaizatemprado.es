@@ -114,7 +114,7 @@ export const club = {
   includesValueLabel: 'Valor',
   includes: [
     { name: 'Cuatro módulos en vídeo', detail: 'Uno por semana, en vídeos de 15 a 25 minutos.', value: '480 €' },
-    { name: 'Cuatro directos conmigo', detail: 'De hora y media, además del de arranque, para trabajar vuestros casos.', value: '720 €' },
+    { name: 'Cuatro directos conmigo', detail: 'De hora y media, para trabajar vuestros casos.', value: '720 €' },
     { name: 'Tus agentes y tus prompts', detail: 'Para ensayar con tu jefe antes de tenerlo delante, en ChatGPT, Copilot, Gemini o Claude.', value: '220 €' },
     { name: 'Una mentoría individual conmigo', detail: 'De una hora, para ver dónde estás y a dónde quieres llegar.', value: '180 €' },
     { name: 'Tu punto de partida', detail: 'Qué haces ya bien y dónde se te va la autoridad. Lo repites en la semana 4 y comparas.', value: '180 €' },
@@ -134,7 +134,7 @@ export const club = {
   // The strip under the hero: the facts someone checks before buying.
   editionFacts: [
     { label: 'Empieza', value: 'Lunes 11 de enero' },
-    { label: 'Directos', value: 'Los lunes a las 18:30 (hora de Madrid), hasta el 8 de febrero' },
+    { label: 'Directos', value: 'Los lunes a las 18:30 (hora de Madrid), hasta el 1 de febrero' },
     { label: 'Precio', value: '287 €, IVA incluido' },
   ],
 
